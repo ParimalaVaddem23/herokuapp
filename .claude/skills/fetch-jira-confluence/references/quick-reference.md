@@ -25,12 +25,12 @@ Input: AUTO-42
 
 ### Method 2: Direct Python Script
 ```bash
-python .github/skills/fetch-jira-confluence/scripts/fetch-jira-confluence.py AUTO-42
+python .claude/skills/fetch-jira-confluence/scripts/fetch-jira-confluence.py AUTO-42
 ```
 
 ### Method 3: With Confluence Page
 ```bash
-python .github/skills/fetch-jira-confluence/scripts/fetch-jira-confluence.py AUTO-42 123456789
+python .claude/skills/fetch-jira-confluence/scripts/fetch-jira-confluence.py AUTO-42 123456789
 ```
 
 ---
@@ -123,7 +123,7 @@ Your requirement analysis agent can then:
 ## File Structure
 
 ```
-.github/skills/fetch-jira-confluence/
+.claude/skills/fetch-jira-confluence/
 ├── SKILL.md                           # Main skill documentation
 ├── scripts/
 │   └── fetch-jira-confluence.py      # Python implementation
