@@ -1,11 +1,9 @@
 ---
 description: "Phase 6 – Review a ticket, files, folder or PR; findings go through a human gate before code_review.md is written."
-name: "code-review"
 argument-hint: "TICKET | path | folder | PR#<n>"
-agent: "code-review"
 ---
 
-Review target: `${input:target:BOOK-1}`
+Use the `code-review` agent. Review target: `$ARGUMENTS` (default `BOOK-1` if none given)
 
 Resolve the target:
 - Ticket ID: read `docs/artifacts/<TICKET>/impl_manifest.md` for the file list, plus implementation_plan.md, design_spec.md and problem_spec.md for intent.

@@ -6,11 +6,7 @@ description: >
   re-review. Invoke as `@sdlc-review-fix BOOK-1` or via handoff from
   `@code-review` (Phase 6) when the verdict is `request_changes`. Not for
   initial implementation, planning, or review.
-tools:
-  - read
-  - search
-  - edit
-  - execute
+tools: Read, Write, Edit, Glob, Grep, Bash
 user-invocable: true
 ---
 

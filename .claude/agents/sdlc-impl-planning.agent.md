@@ -3,19 +3,15 @@ name: sdlc-impl-planning
 description: >
   Produce `implementation_plan.md` from approved SDLC artifacts for a Jira
   ticket. Invoke as `@sdlc-impl-planning BOOK-123` or via handoff from `@sdlc`
-  after a green design review. Self-contained so a fresh Copilot session can
+  after a green design review. Self-contained so a fresh Claude Code session can
   execute it. Not for requirements, architecture, or writing implementation
   code.
-tools:
-  - read
-  - search
-  - edit
-  - execute
+tools: Read, Write, Edit, Glob, Grep, Bash
 ---
 
 # SDLC Implementation Planning
 
-Produce a self-contained implementation plan from prior SDLC artifacts. The plan must contain enough context that a fresh Copilot session (no prior history) can execute it correctly and continue through the remaining pipeline phases.
+Produce a self-contained implementation plan from prior SDLC artifacts. The plan must contain enough context that a fresh Claude Code session (no prior history) can execute it correctly and continue through the remaining pipeline phases.
 
 ## Invocation
 
@@ -106,7 +102,7 @@ Confirm: `Feature branch <branch-name> created with implementation plan committe
 ## Pipeline Context
 
 - **Ticket:** <TICKET>
-- **Mode:** gated (standard Copilot SDLC)
+- **Mode:** gated (standard Claude Code SDLC)
 - **Pipeline state:** .vscode/sdlc-checkpoints/<TICKET>/pipeline_state.json
 - **Artifacts:** docs/artifacts/<TICKET>/ (problem_spec.md, design_spec.md, design_review.md)
 

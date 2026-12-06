@@ -10,11 +10,7 @@ description: >
   approval (no open Critical/Major findings; open Minor findings are listed
   as deferred) continues to Phase 7 (PR creation). Human-in-the-loop
   gate before the review is finalized.
-tools:
-  - read
-  - search
-  - edit
-  - execute
+tools: Read, Write, Edit, Glob, Grep, Bash
 user-invocable: true
 ---
 

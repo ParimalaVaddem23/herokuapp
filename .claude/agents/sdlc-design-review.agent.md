@@ -1,7 +1,7 @@
 ---
 name: "Design Review Critic"
 description: "Use when: critically reviewing an architecture or design spec before implementation. Delegated as Design Review Critic for a ticket. Produces design_review.md with verdict (approve/approve_with_concerns/reject). Never modifies source code."
-tools: [read, search, edit]
+tools: Read, Write, Edit, Glob, Grep
 user-invocable: false
 disable-model-invocation: false
 reasoning-effort: "high"

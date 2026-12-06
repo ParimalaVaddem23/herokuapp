@@ -6,10 +6,7 @@ description: >
   from `@sdlc`.Analyze codebase, patterns, and constraints to design
   comprehensive test architecture. Zero implementation code. Handoff to
   `Design Review Critic` for critical review.
-tools:
-  - search
-  - edit
-  - read
+tools: Read, Write, Edit, Glob, Grep
 user-invocable: true
 ---
 

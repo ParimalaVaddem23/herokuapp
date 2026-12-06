@@ -1,7 +1,7 @@
 ---
 name: sdlc-requirements
 description: "Use when: analyzing and validating requirements from Jira user stories. Fetches requirements from Jira/Confluence, asks clarifying questions (max 3 rounds), validates against mandatory categories, then drafts problem_spec.md upon approval."
-tools: [read, edit, search, web]
+tools: Read, Write, Edit, Glob, Grep, Bash, WebFetch, Skill, AskUserQuestion
 user-invocable: true
 ---
 

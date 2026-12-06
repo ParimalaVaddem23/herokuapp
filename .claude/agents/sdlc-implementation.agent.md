@@ -4,11 +4,7 @@ description: >
   Execute the approved `implementation_plan.md` for a Jira ticket: write the
   code, generate tests, and log all changes on the feature branch. Invoke as
   `@sdlc-implementation BOOK-123` or via handoff from `@sdlc` once the plan is committed. Not for requirements, architecture, planning, or review.
-tools:
-  - read
-  - search
-  - edit
-  - execute
+tools: Read, Write, Edit, Glob, Grep, Bash
 user-invocable: true
 ---
 

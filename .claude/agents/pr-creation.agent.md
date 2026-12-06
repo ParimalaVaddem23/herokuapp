@@ -59,7 +59,7 @@ If a file in the current staging set contains a real secret value, exclude only 
      - staged files
      - excluded files
      - reason for exclusion
-   2. **Commit** with a Conventional Commits message (`<type>(<scope>): <summary> [<TICKET>]`, e.g. `docs(BOOK-1): add SDLC artifacts and agent updates`) and the trailer `Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>`. Use separate commits for unrelated concerns (e.g. `test:`, `docs:`, `chore:`).
+   2. **Commit** with a Conventional Commits message (`<type>(<scope>): <summary> [<TICKET>]`, e.g. `docs(BOOK-1): add SDLC artifacts and agent updates`) and the trailer `Co-Authored-By: Claude Code <noreply@anthropic.com>`. Use separate commits for unrelated concerns (e.g. `test:`, `docs:`, `chore:`).
    3. **Push** the branch (`git push -u origin <branch>`; never force).
    4. Immediately after a successful push, create or update the PR using GitHub MCP tools, without asking for further confirmation. 
       - Get owner and repo from git remote get-url origin, and head from git branch --show-current. Use the repo's default branch as base, or ask only if it cannot be determined.
