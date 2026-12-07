@@ -1,5 +1,5 @@
 import { basename } from 'node:path';
-import { block, normalizePath, readInput } from './_lib.mjs';
+import { block, normalizePath, readInput, stripGitMessageContent } from './_lib.mjs';
 
 const REASON =
   'Blocked by secret-guard: credentials must not enter the conversation. ' +
@@ -28,7 +28,8 @@ const input = await readInput();
 const { tool_name: tool, tool_input: args = {} } = input;
 
 if (tool === 'Bash') {
-  if (bashReferencesSecret(String(args.command ?? ''))) block(REASON);
+  const command = stripGitMessageContent(String(args.command ?? ''));
+  if (bashReferencesSecret(command)) block(REASON);
 } else if (['Read', 'Edit', 'Write', 'MultiEdit', 'NotebookEdit', 'Grep'].includes(tool)) {
   const target = args.file_path ?? args.notebook_path ?? args.path ?? '';
   if (target && isProtectedFile(target)) block(REASON);

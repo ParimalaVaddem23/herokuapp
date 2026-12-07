@@ -51,5 +51,14 @@ export function runTypeCheck(cwd) {
 
 export const touchedMarker = (sessionId) => join(tmpdir(), `claude-ts-touched-${sessionId || 'nosession'}`);
 
+// Commit/tag message text (heredoc bodies, -m/--message strings) is never executed as a path,
+// so path- and credential-sniffing checks should not scan it. Only applies to `git commit`/`git tag`.
+export function stripGitMessageContent(command) {
+  if (!/\bgit\s+(?:-\S+\s+)*(?:commit|tag)\b/.test(command)) return command;
+  return command
+    .replace(/<<-?\s*['"]?(\w+)['"]?\r?\n[\s\S]*?\r?\n\s*\1\b/g, '<<MSG>>')
+    .replace(/(-m|--message)([\s=]+)(?:"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')/g, '$1$2"<<MSG>>"');
+}
+
 export const isTsTarget = (filePath) =>
   /(^|\/)tests\/.*\.ts$/.test(normalizePath(filePath)) || /(^|\/)playwright\.config\.ts$/.test(normalizePath(filePath));
