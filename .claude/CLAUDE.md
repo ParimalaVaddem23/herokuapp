@@ -88,6 +88,24 @@ Keep new tests within these three layers:
 - Never stage files excluded by `.gitignore` (no `git add -f`) and never commit secrets.
 - Open the pull request after code review is approved. Staging, committing and pushing need explicit human approval (the `pr-creation` agent asks for it).
 
+## Hooks
+
+Claude Code hooks are configured in `.claude/settings.json` and implemented as Node scripts in `.claude/hooks/` (shared helpers in `_lib.mjs`). Personal overrides go in `.claude/settings.local.json` (gitignored).
+
+| Event | Script | What it does |
+| ----- | ------ | ------------ |
+| `SessionStart` | `session-start.mjs` | Reports the git branch (warns on `main`/`master`/`develop`) and whether `.env` has the required variables (names only, never values) |
+| `PreToolUse` | `secret-guard.mjs` | Blocks Claude from reading or editing `.env*` (except `.env.example`) and `.vscode/atlassian-api.local.json`. Does not affect running tests: `dotenv` reads `.env` inside the Node process |
+| `PreToolUse` | `git-guard.mjs` | Blocks commit/push on `main`/`master`/`develop`, `--no-verify`, force-push and `git add -f`. Warns when a commit title is not `<type>(<scope>): <summary> [BOOK-n]` or is 72+ characters |
+| `PreToolUse` | `spec-conventions.mjs` | In `tests/*.spec.ts`, blocks imports from `@playwright/test` and logging a whole error object |
+| `PostToolUse` | `typecheck.mjs` | Runs `npx tsc --noEmit` after edits to `tests/**/*.ts` or `playwright.config.ts` and reports errors |
+| `PostToolUse` | `cleanup-check.mjs` | Flags a `tests/BOOK-*.spec.ts` that calls `createBooking` without a `finally` that calls `deleteBooking` |
+| `Stop` | `stop-typecheck.mjs` | If TypeScript changed this session, re-runs `tsc` and keeps Claude working until it passes (once per turn, to avoid loops) |
+
+The type-check hooks call `node_modules/typescript/bin/tsc` directly and silently skip if `typescript` is not installed (`npx tsc` would otherwise fetch an unrelated stub package).
+
+The full Playwright suite is deliberately not run from a hook: it hits a real remote service and creates real data.
+
 ## SDLC agent pipeline (optional)
 
 Most work arrives through a Jira-ticket pipeline defined in `.claude/agents/*.agent.md`, with matching slash commands in `.claude/commands/` and skills in `.claude/skills/`. `@sdlc <TICKET>` runs seven phases, each handled by one specialist agent:
