@@ -10,6 +10,8 @@ import {
 } from '../interfaces/types';
 
 export class BookingAPI {
+  private static readonly ID_GAP = 1_000_000;
+
   constructor(
     private apiRequest: APIRequestContext,
     private authToken?: string
@@ -71,6 +73,37 @@ export class BookingAPI {
     }
 
     return response.json() as Promise<PartialBookingInfo[]>;
+  }
+
+  /**
+   * Derives a booking ID that does not exist, for negative tests.
+   * Performs I/O: calls GET /booking, which is a read-only precondition
+   * and is not the behaviour under test.
+   *
+   * Basis: the highest ID currently listed plus ID_GAP. The ID is absent now
+   * and far above any ID plausibly issued (IDs are assumed to be assigned
+   * sequentially; the gap, not that assumption, protects against a deleted
+   * or concurrently created booking). An empty list counts as a maximum of 0.
+   * @returns Promise containing the candidate non-existing booking ID
+   */
+  async getNonExistingBookingId(): Promise<number> {
+    let bookings: PartialBookingInfo[];
+    try {
+      bookings = await this.getAllBookings();
+    } catch (error) {
+      const firstLine = String(error instanceof Error ? error.message : error).split('\n')[0];
+      throw new Error(
+        `Precondition failed: GET /booking (used to derive a non-existing ID) failed. ${firstLine}`
+      );
+    }
+
+    const maxId = bookings.reduce((max, b) => Math.max(max, b.bookingid), 0);
+    const id = maxId + BookingAPI.ID_GAP;
+
+    if (!Number.isSafeInteger(id) || id <= 0) {
+      throw new Error(`Derived non-existing booking ID is not a safe positive integer: ${id}`);
+    }
+    return id;
   }
 
   /**
