@@ -144,38 +144,38 @@ No requirement is unmapped.
 ## Non-Functional Hardening Tasks
 
 ### Controller / API Boundary
-- [ ] N/A at implementation time: test-only project with no controllers (mark with justification)
-- [ ] All new response fields: null fallback defined (N/A: no new response fields)
-- [ ] API documentation annotations (N/A: no application code)
+- [x] N/A: test-only project with no controllers
+- [x] All new response fields: null fallback defined (N/A: no new response fields)
+- [x] API documentation annotations (N/A: no application code)
 
 ### Service Layer
-- [ ] Every map lookup: explicit null handling (N/A: no maps)
-- [ ] Every data-anomaly handler: WARN-level log with context (N/A: none)
-- [ ] Derived ID validated as a safe positive integer, with a descriptive error (applies)
+- [x] Every map lookup: explicit null handling (N/A: no maps)
+- [x] Every data-anomaly handler: WARN-level log with context (N/A: none)
+- [x] Derived ID validated as a safe positive integer, with a descriptive error (applies)
 
 ### Data Access / Query Layer
-- [ ] N/A: no queries or SQL. The list call is an HTTP GET.
+- [x] N/A: no queries or SQL. The list call is an HTTP GET.
 
 ### Exception Handling
-- [ ] The list-call failure names `GET /booking`, and the invalid-ID error includes the triggering value (applies)
-- [ ] Custom exceptions in a centralized handler (N/A: none added)
+- [x] The list-call failure names `GET /booking`, and the invalid-ID error includes the triggering value (applies)
+- [x] Custom exceptions in a centralized handler (N/A: none added)
 
 ### Logging / Observability
-- [ ] No INFO+ logs emit names, emails or other PII. Nothing from the list response is logged except numeric IDs (applies)
-- [ ] Any swallowed or wrapped error keeps its first line only, never the whole error object (applies)
+- [x] No INFO+ logs emit names, emails or other PII. Nothing from the list response is logged except numeric IDs (applies)
+- [x] Any swallowed or wrapped error keeps its first line only, never the whole error object (applies)
 
 ### API Contract Documentation
-- [ ] N/A: no application API docs. The JSDoc on `getNonExistingBookingId` documents the contract (applies).
+- [x] N/A: no application API docs. The JSDoc on `getNonExistingBookingId` documents the contract (applies).
 
 ## Post-Implementation Checklist
 
-- [ ] New spec passes and the service returned 404 (ID_GAP lowered only if needed)
-- [ ] `npx tsc --noEmit` is clean
-- [ ] BOOK-1 and createbooking specs pass with no regression from baseline
-- [ ] No hardcoded ID, no data created, no token or Cookie sent
-- [ ] `impl_manifest.md` written with accurate file lists
-- [ ] Health-check endpoints verified (N/A: test-only project)
-- [ ] All Non-Functional Hardening Tasks completed or marked N/A with a one-line justification
+- [x] New spec passes and the service returned 404 (ID_GAP lowered only if needed)
+- [x] `npx tsc --noEmit` is clean
+- [x] BOOK-1 and createbooking specs pass with no regression from baseline
+- [x] No hardcoded ID, no data created, no token or Cookie sent
+- [x] `impl_manifest.md` written with accurate file lists
+- [x] Health-check endpoints verified (N/A: test-only project)
+- [x] All Non-Functional Hardening Tasks completed or marked N/A with a one-line justification
 
 ## Pipeline Continuation
 
